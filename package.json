@@ -6,15 +6,25 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "cls && nodemon server.js",
-    "studio": "npx prisma studio"
+    "studio": "npx prisma studio",
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
-  "description": "",
   "dependencies": {
+    "@prisma/client": "^6.18.0",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "nodemon": "^3.1.10"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/daniel-casalli02/herry-potter-bd.git"
+  },
+  "bugs": {
+    "url": "https://github.com/daniel-casalli02/herry-potter-bd/issues"
+  },
+  "homepage": "https://github.com/daniel-casalli02/herry-potter-bd#readme",
+  "description": ""
 }

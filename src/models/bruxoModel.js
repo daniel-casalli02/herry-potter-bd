@@ -1,14 +1,10 @@
-import { PrismaClient } from "@prisma/client";
-const prisma = new PrismaClient();
+import { Router } from 'express';
+import * as bruxoControllers from './../controllers/bruxoControllers.js';
 
-export const encontreTodos = async () => {
-    return await prisma.bruxo.findMany({
-        orderBy: { nome: 'asc' }
-    });
-}
+const router = Router();
 
-export const encontreUm = async () => {
-    return await prisma.bruxo.findUnique({
-        where: { id: Number(id) }
-    })
-}
+
+router.get('/', bruxoControllers.listarTodos);
+router.get('/:id', bruxoControllers.listarUm);
+
+export default router;
