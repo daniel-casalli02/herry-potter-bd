@@ -10,7 +10,7 @@
     "start": "node server.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Daniel",
   "license": "MIT",
   "dependencies": {
     "@prisma/client": "^6.18.0",

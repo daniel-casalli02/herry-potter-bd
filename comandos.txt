@@ -1,0 +1,16 @@
+.env
+# Database
+DATABASE_URL="postgresql://postgres:amods@localhost:7777/hogwarts_db" - muda esse ultimo nome
+
+# Server
+PORT=3000
+
+npm install prisma @prisma/client
+
+npx prisma init --datasource-provider postgresql
+
+DATABASE_URL="postgresql://postgres:suasenha@localhost:5432/hogwarts_db"
+
+npx prisma migrate dev --name init
+
+npx prisma generate

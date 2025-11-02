@@ -1,13 +1,12 @@
-import { Router } from 'express';
-import * as bruxoControllers from './../controllers/bruxoControllers.js';
+import { Router } from "express";
+import * as BruxoController from './../controllers/bruxoController.js'
 
 const router = Router();
 
-
-router.get('/', bruxoControllers.listarTodos);
-router.get('/:id', bruxoControllers.listarUm);
-router.post("/", bruxoControllers.criar);
-router.delete("/:id", bruxoControllers.delete);
-router.put("/:id")
+router.get("/", BruxoController.listarTodos);
+router.get("/:id", BruxoController.listarUm)
+router.post("/", BruxoController.criar)
+router.delete("/:id", BruxoController.apagar)
+router.put("/:id", BruxoController.atualizar)
 
 export default router;

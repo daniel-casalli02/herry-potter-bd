@@ -1,47 +1,48 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
-export const  encontreTodos =async () =>{
+export const findAll = async () => {
     return await prisma.bruxo.findMany({
-        orderBy: { id: 'asc' }
+        orderBy: { nome: 'asc' }
     });
-};
-
-export const encontreUm = async (id) => {
-    return await prisma.bruxo.findUnique({
-        where: { id: Number(id) }
-    })
-
 }
 
-export const criar = async (dado) => {
+export const findById = async (id) => {
+    return await prisma.bruxo.findUnique({
+        where: { id: Number(id) }
+    });
+}
+
+//Envia para o banco
+export const create = async (data) => {
     return await prisma.bruxo.create({
         data: {
-            nome: dado.nome,
-            casa: dado.casa,
-            patrono: dado.patrono,
-            varinha: dado.varinha,
-            anoMatricula: dado.anoMatricula
+            nome: data.nome,
+            casa: data.casa,
+            patrono: data.patrono,
+            varinha: data.varinha,
+            anoMatricula: data.anoMatricula
         }
     })
 }
 
-export const deletar = async (id) => {
+export const deleteBruxo = async (id) => {
     return await prisma.bruxo.delete({
-        where: {id: Number(id)}
+        where: { id: Number(id) }
     })
 }
 
-export const atualizar = async (id, dado) => {
-    return await prisma.bruxo.updade({
-        where: { id: Number(id)},
-        data:{
-            ...(dado.nome && {nome: dado.nome}),
-            ...(dado.casa && {casa: dado.casa}),
-            ...(dado.patrono && {patrono: dado.patrono}),
-            ...(dado.varinha && {varinha: dado.varinha}),
-            ...(dado.anoMatricula && {anoMatricula: dado.anoMatricula}),
-            ...(dado.ativo !=undefined && {ativo: dado.ativo}),
+
+export const update = async (id, data) => {
+    return await prisma.bruxo.update({
+        where: { id: Number(id) },
+        data: {
+            ...(data.nome && { nome: data.nome }),
+            ...(data.casa && { casa: data.casa }),
+            ...(data.patrono && { patrono: data.patrono }),
+            ...(data.varinha && { varinha: data.varinha }),
+            ...(data.anoMatricula && { anoMatricula: Number(data.anoMatricula) }),
+            ...(data.ativo !== undefined && { ativo: data.ativo }),
         }
     })
 }

@@ -1,89 +1,91 @@
-import * as bruxosModel from './../models/bruxosModel.js'
+import * as BruxoModel from './../models/bruxoModel.js'
 
 export const listarTodos = async (req, res) => {
-    try{
-        const bruxos = await bruxosModel.encontreTodos();
+    try {
+        const bruxos = await BruxoModel.findAll();
 
-        if (!bruxos || bruxos.lenght === 0 ) {
+        if (!bruxos || bruxos.length === 0) {
             res.status(404).json({
-                total:0,
-                mensagem:"Não há bruxos na lista",
+                total: bruxos.length,
+                mensagem: 'Não há bruxos na lista',
+                bruxos
             })
         }
 
         res.status(200).json({
-            total:bruxos.lenght,
-            mensagem:"Lista de Bruxos",
+            total: bruxos.length,
+            mensagem: 'Lista de bruxos',
             bruxos
         })
+
     } catch (error) {
         res.status(500).json({
-            erro:"Erro interno no servidor",
+            erro: 'Erro interno de servidor',
             detalhes: error.message,
-            status:500
+            status: 500
         })
     }
 }
 
 export const listarUm = async (req, res) => {
     try {
-        const id = parseInt(req.params.id);
-        const bruxo = await bruxosModel.encontreUm(id);
+        const id = req.params.id;
+        const bruxo = await BruxoModel.findById(id);
 
         if (!bruxo) {
             return res.status(404).json({
-                erro:'Bruxo Não encontrado',
-                mensagem:'Verifique o id do bruxo',
+                erro: 'Bruxo não encontrado!',
+                mensagem: 'Verifique se o id do bruxo existe',
                 id: id
             })
         }
 
         res.status(200).json({
-            message:'Buxo encontrado',
+            mensagem: 'Bruxo encontrado',
             bruxo
         })
 
-    }catch (error) {
+    } catch (error) {
         res.status(500).json({
-            erro:"Erro interno no servidor",
-            detalhes: error.message,
-            status:500
+            erro: 'Erro ao buscar bruxo por id',
+            detalhes: error.message
         })
     }
 }
 
 export const criar = async (req, res) => {
     try {
-        const { nome, casa, patrono, varinha, anoMatricula } = req.body;
+        const { nome, casa, patrono, varinha, anoMatricula } = req.body
 
-        const dado = { nome, casa, patrono, varinha, anoMatricula } = req.body;
+        const dado = req.body
 
         const camposObrigatorios = ['nome', 'casa', 'varinha', 'anoMatricula'];
 
-        const faltando = camposObrigatorios.filter(campo => !data[campo]);
-        
+        const faltando = camposObrigatorios.filter(campo => !dado[campo]);
+
         if (faltando.length > 0) {
-          return res.status(400).json({
-            erro: `Os seguintes campos são obrigatórios: ${faltando.join(', ')}.`
-          });
+            return res.status(400).json({
+                erro: `Os seguintes campos são obrigatórios: ${faltando.join(', ')}.`
+            });
         }
-    
+
         const casasValidas = ['Grifinória', 'Sonserina', 'Corvinal', 'Lufa-Lufa'];
-    if (!casasValidas.includes(casa)) {
-      return res.status(400).json({
-        erro: 'Casa inválida! O Chapéu Seletor só reconhece as 4 casas',
-        casasValidas
-      });
-    }
+        if (!casasValidas.includes(casa)) {
+            return res.status(400).json({
+                erro: 'Casa inválida!',
+                casasValidas
+            })
+        }
 
-    const novoBruxo = await bruxosModel.criar(req.body)
+        const novoBruxo = await BruxoModel.create(dado);
 
-    res.status(201).json({
-        message: 'Bruxo criado com sucesso',
-        bruxo: novoBruxo
-    })
+        res.status(201).json({
+            mensagem: 'Bruxo criado com sucesso!',
+            bruxo: novoBruxo
+        })
 
-    }catch(error) {
+
+    } catch (error) {
         res.status(500).json({
             erro: 'Erro ao criar bruxo',
             detalhes: error.message
@@ -91,34 +93,67 @@ export const criar = async (req, res) => {
     }
 }
 
-export const deletar = async (req, res) =>{
-
-
+export const apagar = async (req, res) => {
     try {
         const id = parseInt(req.params.id);
 
-        const bruxoExiste = await bruxosModel.encontreUm(id);
+        const bruxoExiste = await BruxoModel.findById(id);
 
         if (!bruxoExiste) {
             return res.status(404).json({
-                erro: 'Bruxo não econtrado com esse id',
+                erro: 'Bruxo não encontrado com esse id',
                 id: id
             })
         }
 
-        await bruxosModel.deletar(id);
+        await BruxoModel.deleteBruxo(id)
 
         res.status(200).json({
-            mensagem: ' Bruxo apagado com sucesso!',
+            mensagem: 'Bruxo removido com sucesso',
             bruxoRemovido: bruxoExiste
         })
 
-    }catch (error) {
+    } catch (error) {
         res.status(500).json({
-            erro: ' Erro ao apagar o bruxo!',
+            erro: 'Erro ao apagar bruxo!',
             detalhes: error.message
         })
     }
-
 }
 
+export const atualizar = async (req, res) => {
+    try {
+        const id = parseInt(req.params.id);
+        const dados = req.body;
+
+        const bruxoExiste = await BruxoModel.findById(id);
+
+        if (!bruxoExiste) {
+            return res.status(404).json({
+                erro: 'Bruxo não encontrado com esse id',
+                id: id
+            })
+        }
+
+        if (dados.casa) {
+            const casasValidas = ['Grifinória', 'Sonserina', 'Corvinal', 'Lufa-Lufa'];
+            if (!casasValidas.includes(dados.casa)) {
+                return res.status(400).json({
+                    erro: 'Casa inválida!',
+                    casasValidas
+                })
+            }
+        }
+        const bruxoAtualizado = await BruxoModel.update(id, dados);
+        res.status(200).json({
+            mensagem: 'Bruxo atualizado com sucesso',
+            bruxo: bruxoAtualizado
+        })
+
+    } catch (error) {
+        res.status(500).json({
+            erro: 'Erro ao atualizar bruxos',
+            detalhes: error.message
+        })
+    }
+}
